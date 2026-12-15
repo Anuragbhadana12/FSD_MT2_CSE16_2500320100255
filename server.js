@@ -1,8 +1,10 @@
+
 import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 
 import productRoutes from "./routes/productRoutes.js";
+import cartRoutes from "./routes/cartRoutes.js";
 
 dotenv.config();
 
@@ -15,6 +17,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/products", productRoutes);
+app.use("/api/cart", cartRoutes);
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
